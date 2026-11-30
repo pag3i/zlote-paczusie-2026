@@ -7,7 +7,10 @@ const TITLE_OVERRIDES = {};
 
 // Pliki .mp4 wrzucone luzem do głównego katalogu repozytorium (zamiast do podfolderów)
 const ROOT_FILES = new Set([
+  "00736032-c5e7-4af7-a964-f8cc9c54ecfd-render.mp4",
+  "036f3e6b-2ffd-4cd7-8cb0-f80a96ecc188-render.mp4",
   "4fa3a08d-bec1-4a32-953a-352bf70598fb-render.mp4",
+  "70622a30-f253-4841-b70f-c12f7522e811-render.mp4",
   "8d5a79e5-8c60-488c-a2c7-708ea4b08e15-render.mp4",
   "Backrooms Escape Together_20260301003523_pag3i_Untitled_Medal.mp4",
   "Escape the Backrooms_20260124203640_pag3i_Untitled_Medal.mp4",
@@ -19,8 +22,11 @@ const ROOT_FILES = new Set([
   "MedalTVBACKROOMS20250929195616-tr-edit.mp4",
   "MedalTVBACKROOMS20250929203859-tr-edit.mp4",
   "MedalTVBACKROOMS20250929204627-tr-edit.mp4",
+  "MedalTVBACKROOMS20260112212300387-tr-edit.mp4",
   "MedalTVBACKROOMS20260123221353805-tr-edit-3e92.mp4",
   "MedalTVBACKROOMS20260822232816569-trim-1787695118567.mp4",
+  "MedalTVBACKROOMS20260922211937992-trim-1790117715453.mp4",
+  "MedalTVBACKROOMS20260922223418293-trim-1790118157213.mp4",
   "MedalTVBackroomsEscapeTogether20250907215137-tr-edit.mp4",
   "MedalTVBackroomsEscapeTogether20250907220023-tr-edit.mp4",
   "MedalTVBackroomsEscapeTogether20250907220252-tr-edit.mp4",
@@ -39,7 +45,9 @@ const ROOT_FILES = new Set([
   "MedalTVPeak20260823234743213-trim-1787695207795.mp4",
   "MedalTVREPO20260305220413581-tr-edit.mp4",
   "MedalTVReadyOrNot20260208202538851-tr-edit.mp4",
+  "MedalTVReadyOrNot20260208224436269-tr-edit.mp4",
   "MedalTVReadyOrNot20260208230421340-tr-edit.mp4",
+  "MedalTVReadyOrNot20260328223547133-tr-edit.mp4",
   "MedalTVReadyOrNot20261127230001396-trim-1795816859865.mp4",
   "MedalTVRoblox20250927220739-tr-edit.mp4",
   "MedalTVRoblox20251106212700-tr-edit.mp4",
@@ -48,9 +56,12 @@ const ROOT_FILES = new Set([
   "MedalTVRoblox20260118001241801-tr-edit.mp4",
   "MedalTVRoblox20260320231545734-tr-edit.mp4",
   "MedalTVRoblox20260321000115054-tr-edit.mp4",
+  "MedalTVScamLine20260328003839879-tr-edit.mp4",
   "Roblox_20260411232806_pag3i_Untitled_Medal.mp4",
+  "SPOILER_uncapped_edit_1762107037569.mp4",
   "Video Project 1.mp4",
   "be03d891-3ddc-4a00-bae3-04aef707b2e2-render.mp4",
+  "e47c7748-ea8b-4043-984b-95cd938b2eea-render.mp4",
   "o dziury dziury.mp4"
 ]);
 
@@ -160,7 +171,21 @@ const FINAL_CLIP_CAT = ["legendarny","Legendarny Clip Roku","WIELKI FINAŁ – a
 "o dziury dziury.mp4"]];
 
 // ===== KATEGORIA GIER: [nazwa gry, plik w folderze "Gra Roku"] =====
-const GAMES = [["Escape the Backrooms","backrooms.webp"],["Bopl Battle","bopl.jpg"],["Mecha Chameleon","capsule_616x353.jpg"],["Euro Truck Simulator 2","ets.jpg"],["Counter-Strike 2","header.jpg"],["RLCraft","MzWz0e4.png"],["PEAK","peak.jpg"],["Ready or Not","redy or not.jpg"],["R.E.P.O.","REPO.jpg"],["Roblox","roblox.jpg"],["Minecraft Minigames","Untitled project.jpg"],["Vintage Story","Vintage story.jpg"]];
+const GAMES = [
+  ["Escape the Backrooms","backrooms.webp"],
+  ["Bopl Battle","bopl.jpg"],
+  ["Mecha Chameleon","capsule_616x353.jpg"],
+  ["Euro Truck Simulator 2","ets.jpg"],
+  ["Counter-Strike 2","header.jpg"],
+  ["RLCraft","MzWz0e4.png"],
+  ["Path of Exile","poe.jpg"],
+  ["PEAK","peak.jpg"],
+  ["Ready or Not","redy or not.jpg"],
+  ["R.E.P.O.","REPO.jpg"],
+  ["Roblox","roblox.jpg"],
+  ["Minecraft Minigames","Untitled project.jpg"],
+  ["Vintage Story","Vintage story.jpg"]
+];
 
 // ===== KATEGORIE OSOBOWE: [id, nazwa, folder, opis] =====
 const PEOPLE = [["Ksawery","ksawery.jpg"],["Michał","michał.jpg"],["Paweł","Paweł.jpg"],["Przemek","Przemek.jpg"],["Tomek","Tomek.jpg"],["Tymek","tymek.jpg"]];
