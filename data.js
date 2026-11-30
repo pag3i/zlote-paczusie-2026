@@ -1,6 +1,6 @@
 // ===== KONFIGURACJA =====
 // Wklej tutaj adres /exec z Google Apps Script (Wdróż → Aplikacja internetowa).
-const API_URL = "WKLEJ_TUTAJ_URL_APLIKACJI_WEBOWEJ";
+const API_URL = "https://script.google.com/macros/s/AKfycbzl416zGLBUm9pWoMX9TRnVgi6v7mCqlqMbGvOzdC2iB_xZQgj3Buwnmvwh5H9K3ilZ/exec";
 
 // Własne tytuły klipów (opcjonalnie): "Folder/plik.mp4": "Mój tytuł"
 const TITLE_OVERRIDES = {};
