@@ -1,9 +1,58 @@
 // ===== KONFIGURACJA =====
 // Wklej tutaj adres /exec z Google Apps Script (Wdróż → Aplikacja internetowa).
-const API_URL = "https://script.google.com/macros/s/AKfycbzl416zGLBUm9pWoMX9TRnVgi6v7mCqlqMbGvOzdC2iB_xZQgj3Buwnmvwh5H9K3ilZ/exec";
+const API_URL = "WKLEJ_TUTAJ_URL_APLIKACJI_WEBOWEJ";
 
 // Własne tytuły klipów (opcjonalnie): "Folder/plik.mp4": "Mój tytuł"
 const TITLE_OVERRIDES = {};
+
+// Pliki .mp4 wrzucone luzem do głównego katalogu repozytorium (zamiast do podfolderów)
+const ROOT_FILES = new Set([
+  "4fa3a08d-bec1-4a32-953a-352bf70598fb-render.mp4",
+  "8d5a79e5-8c60-488c-a2c7-708ea4b08e15-render.mp4",
+  "Backrooms Escape Together_20260301003523_pag3i_Untitled_Medal.mp4",
+  "Escape the Backrooms_20260124203640_pag3i_Untitled_Medal.mp4",
+  "Euro Truck Simulator 2_20260723201423_pag3i_Untitled_Medal.mp4",
+  "Euro Truck Simulator 2_20260811003344_pag3i_Untitled_Medal.mp4",
+  "MedalTVAlpineClientMinecraft20260730014650222-trim-1786281094165.mp4",
+  "MedalTVAlpineClientMinecraft20260801004655060-trim-1786281158860.mp4",
+  "MedalTVAmericanTruckSimulator20261124203739308-trim-1795883825374.mp4",
+  "MedalTVBACKROOMS20250929195616-tr-edit.mp4",
+  "MedalTVBACKROOMS20250929203859-tr-edit.mp4",
+  "MedalTVBACKROOMS20250929204627-tr-edit.mp4",
+  "MedalTVBACKROOMS20260123221353805-tr-edit-3e92.mp4",
+  "MedalTVBACKROOMS20260822232816569-trim-1787695118567.mp4",
+  "MedalTVBackroomsEscapeTogether20250907215137-tr-edit.mp4",
+  "MedalTVBackroomsEscapeTogether20250907220023-tr-edit.mp4",
+  "MedalTVBackroomsEscapeTogether20250907220252-tr-edit.mp4",
+  "MedalTVBackroomsEscapeTogether20250909211505-tr-edit.mp4",
+  "MedalTVCounterStrikeGlobalOffensive20260924221109360-trim-1795886839898.mp4",
+  "MedalTVCounterStrikeGlobalOffensive20260924223728031-trim-1795886687317.mp4",
+  "MedalTVCounterStrikeGlobalOffensive20261014230157910-trim-1795885935561.mp4",
+  "MedalTVDONUTGAME00120260925152149148-trim-1790342633619.mp4",
+  "MedalTVEuroTruckSimulator220260724214059972-trim-1786279844866.mp4",
+  "MedalTVEuroTruckSimulator220260809004959192-trim-1786281606517.mp4",
+  "MedalTVEuroTruckSimulator220260809010415427-trim-1786281669581.mp4",
+  "MedalTVGrandmaHorrorMultiplayer20260814001808211-trim-1787694380536.mp4",
+  "MedalTVLethalCompany20260131222818371-tr-edit.mp4",
+  "MedalTVLethalCompany20260131225059236-tr-edit.mp4",
+  "MedalTVMinecraft20260323002711435-tr-edit.mp4",
+  "MedalTVPeak20260823234743213-trim-1787695207795.mp4",
+  "MedalTVREPO20260305220413581-tr-edit.mp4",
+  "MedalTVReadyOrNot20260208202538851-tr-edit.mp4",
+  "MedalTVReadyOrNot20260208230421340-tr-edit.mp4",
+  "MedalTVReadyOrNot20261127230001396-trim-1795816859865.mp4",
+  "MedalTVRoblox20250927220739-tr-edit.mp4",
+  "MedalTVRoblox20251106212700-tr-edit.mp4",
+  "MedalTVRoblox20251122213733376-tr-edit.mp4",
+  "MedalTVRoblox20260105004921223-tr-edit.mp4",
+  "MedalTVRoblox20260118001241801-tr-edit.mp4",
+  "MedalTVRoblox20260320231545734-tr-edit.mp4",
+  "MedalTVRoblox20260321000115054-tr-edit.mp4",
+  "Roblox_20260411232806_pag3i_Untitled_Medal.mp4",
+  "Video Project 1.mp4",
+  "be03d891-3ddc-4a00-bae3-04aef707b2e2-render.mp4",
+  "o dziury dziury.mp4"
+]);
 
 // ===== TYTUŁY KLIPÓW (generowane z nazwy pliku) =====
 const GAME_RX = [[/mecchachameleon/i,"Mecha Chameleon"],[/minecraft/i,"Minecraft"],[/roblox/i,"Roblox"],[/backrooms/i,"Backrooms"],[/counterstrike/i,"Counter-Strike 2"],[/american\s?truck/i,"American Truck Simulator"],[/euro\s?truck/i,"Euro Truck Simulator 2"],[/grandma/i,"Grandma Horror"],[/lethal/i,"Lethal Company"],[/readyornot/i,"Ready or Not"],[/medaltvpeak/i,"PEAK"],[/scamline/i,"Scam Line"],[/donutgame/i,"Donut Game"],[/medaltvrepo/i,"R.E.P.O."]];
@@ -16,6 +65,7 @@ function clipTitle(folder, f, n) {
   return f.replace(/\.mp4$/, "").replace(/^SPOILER_/, "").replace(/_/g, " ").replace(/\s*\d{8,}$/, "").trim() || `Klip ${n}`;
 }
 const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const clipUrl = (folder, f) => ROOT_FILES.has(f) ? enc(f) : enc(folder + "/" + f);
 
 // ===== KATEGORIE WIDEO: [id, nazwa (= nazwa folderu), opis, pliki] =====
 const CLIP_CATS = [
@@ -126,7 +176,7 @@ const mapClipCat = ([id, name, desc, files]) => ({
   id, name, desc, type: "clip",
   nominees: files.map((f, i) => {
     const t = clipTitle(name, f, i + 1);
-    return { id: f, title: t, label: `${t} | ${f}`, video: enc(name + "/" + f) };
+    return { id: f, title: t, label: `${t} | ${f}`, video: clipUrl(name, f) };
   })
 });
 
